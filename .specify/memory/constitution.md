@@ -1,50 +1,64 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: N/A → 1.0.0
+- Modified principles: [PRINCIPLE_1_NAME] → Performance Budgets First; [PRINCIPLE_2_NAME] →
+  Parallel Execution by Design; [PRINCIPLE_3_NAME] → Concurrency Safety; [PRINCIPLE_4_NAME]
+  → Minimal, Readable Code
+- Added sections: Performance Standards; Development Workflow
+- Removed sections: None
+- Templates requiring updates:
+  - ✅ no changes needed: .specify/templates/plan-template.md
+  - ✅ no changes needed: .specify/templates/spec-template.md
+  - ✅ no changes needed: .specify/templates/tasks-template.md
+  - ✅ no changes needed: .specify/templates/checklist-template.md
+  - ✅ no changes needed: .specify/templates/agent-file-template.md
+  - ⚠ missing: .specify/templates/commands/*.md (directory not found)
+- Follow-up TODOs: None
+-->
+# Netdisk Manager Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Performance Budgets First
+Every feature MUST define measurable performance budgets (latency, throughput, and/or
+memory) and changes MUST not regress them without explicit approval. Profile before
+optimizing and document the evidence used to make tradeoffs. Rationale: performance
+is a primary requirement for this application.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Parallel Execution by Design
+Workloads that can be parallelized MUST use multiprocessing or multithreading. Choose
+the model based on CPU-bound vs I/O-bound work, and document why a task is kept serial
+when parallelism is not used. Rationale: parallel execution is required for scale.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Concurrency Safety
+Concurrency MUST be safe and predictable: minimize shared mutable state, use explicit
+synchronization where required, and ensure clean startup/shutdown of threads or
+processes. Rationale: correctness under concurrency prevents data loss and instability.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Minimal, Readable Code
+Code MUST be minimal and easy to read: prefer small functions, clear naming, and
+straightforward control flow. Remove dead code and avoid cleverness that obscures
+intent. Rationale: clarity reduces defects and improves maintainability.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+## Performance Standards
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+- Performance budgets are required in specs and plans for any performance-sensitive work.
+- Benchmark and profile when changing concurrency or performance-critical paths.
+- Avoid unbounded queues or resource growth; enforce backpressure or limits where needed.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Every spec/plan MUST document the concurrency model and performance budgets.
+- Code review MUST confirm compliance with the Core Principles, especially for
+  concurrency safety and minimal readability.
+- Deviations require a written justification in the spec or plan and explicit approval.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+The constitution supersedes all other guidance. Amendments require updating this file,
+recording rationale, and propagating changes to dependent templates. Versioning follows
+semantic versioning: MAJOR for removals/redefinitions, MINOR for additions/expansions,
+PATCH for clarifications. All feature specs and plans MUST include a Constitution Check,
+and all reviews MUST verify compliance or document approved exceptions.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-30 | **Last Amended**: 2025-12-30
